@@ -9,7 +9,7 @@ app.use(express.urlencoded({ extended: true }));
 const bodyParser = require("body-parser");
 app.use(express.json());
 const PORT = process.env.PORT;
-const Mongo_Url = process.env.MONGO_URL;
+const Mongo_Url = process.env.MONGO_URI;
 const authRoute = require("./Router/AuthRouter");
 const GoalRouter = require("./Router/GoalRouter");
 
@@ -28,3 +28,6 @@ app.listen(PORT, () => {
   console.log("Server running on port 8000");
 });
 
+app.get("/", (req, res) => {
+  res.send("Backend API is running 🚀");
+});
